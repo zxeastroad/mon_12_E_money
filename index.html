@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MON12 E組｜今天誰有錢 3D 拍賣廳</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  
+</head>
+<body>
+  <div id="canvas-container"></div>
+  <header id="top-hud">
+    <div class="brand-area"><span class="badge">MON12 E組</span><h1>今天誰有錢｜復古拍賣廳</h1></div>
+    <div id="status-pill" class="status-pill">
+      <span id="hud-round">準備開局</span><span class="divider">|</span>
+      <span id="hud-phase">設定玩家</span><span class="divider">|</span>
+      <span id="hud-actor">等待開始</span>
+    </div>
+    <div class="camera-controls">
+      <button id="btn-cam-default" class="btn-tool active">預設視角</button>
+      <button id="btn-cam-top" class="btn-tool">頂視圖</button>
+      <button id="btn-cam-stage" class="btn-tool">展台特寫</button>
+      <button id="btn-auto-cam" class="btn-tool active">自動運鏡：開</button>
+      <button id="btn-skip-anim" class="btn-tool">跳過動畫</button>
+    </div>
+  </header>
+  <div id="event-banner" class="event-banner">歡迎來到復古拍賣廳！請輸入 3 至 4 位玩家名稱開始。</div>
+
+  <section id="setup-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <h2>《今天誰有錢》開局設定</h2>
+      <div class="form-group">
+        <label for="player-count">遊玩人數（3～4 人）</label>
+        <select id="player-count"><option value="3" selected>3 人局</option><option value="4">4 人局</option></select>
+      </div>
+      <div id="player-inputs" class="player-inputs">
+        <input type="text" class="player-name-input" value="宿醉" />
+        <input type="text" class="player-name-input" value="阿桃" />
+        <input type="text" class="player-name-input" value="195" />
+        <input type="text" class="player-name-input hidden" value="小金" />
+      </div>
+      <button id="btn-start-game" class="btn-primary full-width">進入拍賣廳開局</button>
+    </div>
+  </section>
+
+  <section id="handoff-modal" class="modal-backdrop hidden">
+    <div class="modal-card handoff-card">
+      <div class="lock-icon">🔒</div>
+      <h2>同機交棒確認</h2>
+      <p>請將裝置交給下一位行動玩家：</p>
+      <div id="handoff-target-name" class="target-player-badge">玩家</div>
+      <p class="warning-text">確認其他玩家未觀看螢幕後，點擊下方按鈕解鎖。</p>
+      <button id="btn-unlock-turn" class="btn-primary full-width">我是本人，開始操作</button>
+    </div>
+  </section>
+
+  <aside id="left-panel" class="side-panel left-panel">
+    <h3>號牌席與帳目</h3>
+    <div id="players-list"></div>
+  </aside>
+
+  <aside id="right-panel" class="side-panel right-panel">
+    <div class="item-card-box">
+      <div class="item-tag">當前拍品</div>
+      <div id="current-item-name" class="item-title">等待揭幕</div>
+      <div id="current-bid-info" class="bid-info">目前最高價：0k</div>
+    </div>
+    <div class="action-box">
+      <h3>操作指令</h3>
+      <div id="action-controls" class="action-controls"></div>
+      <div id="error-feedback" class="error-feedback hidden"></div>
+    </div>
+    <div class="private-box">
+      <div class="private-header"><span>🔍 本人私密鑑定筆記</span></div>
+      <div id="private-notes-list" class="private-notes-list"></div>
+    </div>
+    <div class="history-box">
+      <h4>本輪喊價紀錄</h4>
+      <ul id="bid-history-list" class="bid-history-list"></ul>
+    </div>
+  </aside>
+
+  <section id="settlement-modal" class="modal-backdrop hidden">
+    <div class="modal-card settlement-card">
+      <h2>🏆 終局市場波動與資產結算</h2>
+      <div id="market-result-banner" class="market-banner"></div>
+      <div id="ranking-container"></div>
+      <button id="btn-restart-game" class="btn-primary full-width">重新開局</button>
+    </div>
+  </section>
+  <script src="/static/game.js"></script>
+</body>
+</html>
